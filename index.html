@@ -68,6 +68,49 @@
   .hero-bg { background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.18), transparent 40%), radial-gradient(circle at 0% 100%, rgba(238,63,88,.35), transparent 45%), linear-gradient(135deg, #0D4CD3 0%, #0A3AA6 100%); }
   .bubble-bot { background: #F1F4FB; border-radius: 16px 16px 16px 4px; }
   .bubble-me { background: #0D4CD3; color: #fff; border-radius: 16px 16px 4px 16px; }
+
+  /* ===== Гос-пуши ===== */
+  @keyframes pushIn { from { opacity: 0; transform: translateY(-28px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes pushOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-20px) scale(.97); } }
+  .push-in { animation: pushIn .45s cubic-bezier(.2,.9,.3,1.2) both; }
+  .push-out { animation: pushOut .35s ease both; }
+
+  /* ===== Пасхалка: логотип, тряска и чёрно-золотая VIP-тема ===== */
+  #mainLogo { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+  @keyframes directorShake {
+    0%, 100% { transform: none; }
+    10% { transform: translate(-7px, 3px) rotate(-.5deg); }
+    20% { transform: translate(7px, -3px) rotate(.5deg); }
+    30% { transform: translate(-6px, -2px) rotate(-.4deg) scale(1.005); }
+    45% { transform: translate(6px, 3px) rotate(.4deg); }
+    60% { transform: translate(-4px, 2px) rotate(-.25deg); }
+    75% { transform: translate(4px, -2px) rotate(.25deg); }
+    90% { transform: translate(-2px, 1px); }
+  }
+  body.director-shake { animation: directorShake .9s ease-in-out; }
+
+  #vipBadge { display: none; }
+  body.vip-mode #vipBadge { display: inline-flex; }
+  body.vip-mode { background: #080604 !important; color: #f3d27a !important; }
+  body.vip-mode header, body.vip-mode footer, body.vip-mode #mobileMenu { background: #0d0a04 !important; border-color: #8a6d1f !important; color: #f3d27a !important; }
+  body.vip-mode .card { background: #141005 !important; border-color: #a8842a !important; color: #f7e7a7 !important; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+  body.vip-mode .text-ink, body.vip-mode h1, body.vip-mode h2, body.vip-mode h3, body.vip-mode h4 { color: #f7e7a7 !important; }
+  body.vip-mode .text-muted { color: #c9a94f !important; }
+  body.vip-mode .border-line { border-color: #8a6d1f !important; }
+  body.vip-mode .bg-white { background-color: #141005 !important; }
+  body.vip-mode .hero-bg { background: radial-gradient(circle at 85% 10%, rgba(246,211,107,.25), transparent 40%), radial-gradient(circle at 0% 100%, rgba(212,175,55,.28), transparent 45%), linear-gradient(135deg, #171106 0%, #3a2a05 100%) !important; }
+  body.vip-mode .btn-primary { background: linear-gradient(135deg, #f6d36b, #c79a23) !important; color: #161006 !important; }
+  body.vip-mode .btn-light { background: #2a2007 !important; color: #f6d36b !important; }
+  body.vip-mode #modalBox { background: #120d03 !important; color: #f7e7a7 !important; border: 2px solid #c79a23; }
+  body.vip-mode #modalBox .text-muted { color: #c9a94f !important; }
+  body.vip-mode #chatPanel { background: #141005 !important; color: #f7e7a7 !important; }
+  body.vip-mode .bubble-bot { background: #2a2007 !important; color: #f7e7a7 !important; }
+  body.vip-mode .inp { background: #1d1605 !important; border-color: #8a6d1f !important; color: #f7e7a7 !important; }
+  body.vip-mode .cert { border-color: #c79a23 !important; }
+
+  /* ===== СБП ===== */
+  .sbp-spinner-sm { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; flex-shrink: 0; }
+  .tabular { font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body class="bg-white antialiased">
@@ -75,7 +118,7 @@
 <!-- ============ ШАПКА ============ -->
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-line">
   <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
-    <a href="#top" onclick="goHome(event,'top')" class="flex items-center gap-2.5 shrink-0">
+    <a id="mainLogo" href="#top" onclick="logoClick(event)" class="flex items-center gap-2.5 shrink-0 select-none" style="user-select:none;-webkit-user-select:none" title="ГосНаёб">
       <span class="w-10 h-10 rounded-xl bg-brand text-white grid place-items-center font-extrabold text-lg relative">Г<span class="absolute -right-0.5 -top-0.5 w-3 h-3 rounded-full bg-accent border-2 border-white"></span></span>
       <span class="leading-tight">
         <span class="block font-extrabold text-[17px] tracking-tight text-ink">Гос<span class="text-accent">Наёб</span></span>
@@ -92,6 +135,7 @@
 
     <div class="ml-auto flex items-center gap-2">
       <span class="hidden lg:flex items-center gap-1 text-xs text-muted mr-2"><span class="w-2 h-2 rounded-full bg-accent"></span>Москва и область (и ещё немного)</span>
+      <span id="vipBadge" class="items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold text-black shadow" style="background:linear-gradient(135deg,#f6d36b,#c79a23)">👑 VIP-ДИРЕКТОР</span>
       <button id="headBalance" onclick="showCabinet()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-accent-soft text-accent font-bold text-sm"></button>
       <button id="loginBtn" onclick="openLogin()" class="btn btn-primary !py-2.5 !px-5 text-[15px]">Войти</button>
       <button id="burger" onclick="toggleMenu()" class="md:hidden w-10 h-10 grid place-items-center rounded-xl bg-brand-soft text-brand" aria-label="Меню">
@@ -284,6 +328,13 @@
     </div>
   </div>
 
+  <div class="flex flex-wrap items-end justify-between gap-2 mt-8 mb-1">
+    <h3 class="text-xl sm:text-2xl font-extrabold">Ваши штрафы и задолженности</h3>
+    <span id="finesTotal" class="text-sm font-extrabold text-accent bg-accent-soft rounded-full px-3 py-1"></span>
+  </div>
+  <p class="text-sm text-muted mb-3">Оплатить можно быстро и через СБП. Оспорить — ещё быстрее. И дороже.</p>
+  <div id="finesList" class="grid gap-3"></div>
+
   <h3 class="text-xl sm:text-2xl font-extrabold mt-8 mb-3">Быстрые услуги</h3>
   <div id="cabServices" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
@@ -384,6 +435,9 @@
   </button>
 </div>
 
+<!-- ГОС-ПУШИ -->
+<div id="pushWrap" class="fixed z-[115] top-3 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] max-w-[430px] pointer-events-none"></div>
+
 <!-- ТОСТ -->
 <div id="toast" class="fixed z-[100] left-1/2 top-20 -translate-x-1/2 max-w-[92vw] sm:max-w-md bg-ink text-white text-sm px-4 py-3 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-3"></div>
 
@@ -438,6 +492,10 @@ const state = { auth: false, balance: -67000, history: [
   { title: 'Госпошлина за госпошлину', fee: 2100, date: '28 февраля' },
   { title: 'Штраф за вопрос «почему так дорого»', fee: 1200, date: '3 февраля' },
   { title: 'Годовое обслуживание вашего оптимизма', fee: 9900, date: '1 января' }
+], fines: [
+  { id: 'face', title: 'За подозрительно довольное лицо', amount: 5000, disputed: false },
+  { id: 'shaurma', title: 'Уклонение от скидывания на шаурму руководству', amount: 3200, disputed: false },
+  { id: 'arrogance', title: 'Превышение лимита наглости', amount: 12000, disputed: false }
 ]};
 
 /* ---------- Печать (SVG) ---------- */
@@ -589,13 +647,16 @@ function setSearch(v) { $('#searchInput').value = v; filterServices(v); $('#serv
 
 /* ---------- Модальное окно ---------- */
 let runToken = 0;
+let sbpInterval = null;
+function stopSBPTimer() { if (sbpInterval) { clearInterval(sbpInterval); sbpInterval = null; } }
 function openModal(html) {
+  stopSBPTimer();
   $('#modalContent').innerHTML = html;
   $('#modal').classList.remove('hidden'); document.body.classList.add('lock');
   $('#modalBox').classList.remove('pop'); void $('#modalBox').offsetWidth; $('#modalBox').classList.add('pop');
   $('#modalBox').scrollTop = 0;
 }
-function closeModal() { runToken++; $('#modal').classList.add('hidden'); document.body.classList.remove('lock'); }
+function closeModal() { runToken++; stopSBPTimer(); $('#modal').classList.add('hidden'); document.body.classList.remove('lock'); }
 
 function fieldHTML(f) {
   const label = `<label class="block text-[13px] font-semibold text-ink mb-1.5">${f.label}</label>`;
@@ -621,6 +682,7 @@ function openService(id) {
     <form id="svcForm" class="mt-5 space-y-4">
       ${s.fields.map(fieldHTML).join('')}
       <div class="flex items-center justify-between bg-brand-soft rounded-xl px-4 py-3 text-sm"><span>Госпошлина</span><b class="text-brand">${rub(s.fee)}</b></div>
+      <button type="button" class="btn w-full text-white !py-3" style="background:linear-gradient(135deg,#8b3dff,#6d1fd1)" onclick="openSBPService('${s.id}')">◆ Оплатить госпошлину через СБП</button>
       <button type="submit" class="btn btn-primary w-full !py-3.5 text-[16px]">Отправить запрос</button>
       <p class="text-[11px] text-muted text-center">Нажимая кнопку, вы соглашаетесь на всё. Вообще на всё.</p>
     </form>`);
@@ -672,7 +734,8 @@ function runService(s, data) {
           ${res.html}
           ${res.extra ? `<p class="text-xs text-muted mt-2 text-center">${res.extra}</p>` : ''}
           ${chargeHtml}
-          <div class="mt-4 grid grid-cols-2 gap-2">
+          <button class="btn w-full mt-3 text-white" style="background:linear-gradient(135deg,#8b3dff,#6d1fd1)" onclick="openSBPService('${s.id}')">◆ Оплатить госпошлину через СБП</button>
+          <div class="mt-3 grid grid-cols-2 gap-2">
             <button class="btn btn-light" onclick="toast('Справка сохранена в папку «Никогда не найдёте»')">Скачать PDF</button>
             <button class="btn btn-primary" onclick="openService('${s.id}')">Новый запрос</button>
           </div>
@@ -718,7 +781,7 @@ function doLogin() {
     toast('Добро пожаловать! Ваш долг вас ждал.');
   }, 1300);
 }
-function logout() { state.auth = false; state.balance = -67000; state.history = state.history.filter(h => h.date !== 'сегодня'); updateAuthUI(); showLanding(); toast('Вы вышли. Долг остался.'); }
+function logout() { state.auth = false; if (!document.body.classList.contains('vip-mode')) state.balance = -67000; state.history = state.history.filter(h => h.date !== 'сегодня'); updateAuthUI(); showLanding(); toast(document.body.classList.contains('vip-mode') ? 'Вы вышли. Миллиард остался с вами.' : 'Вы вышли. Долг остался.'); }
 
 function updateAuthUI() {
   const hb = $('#headBalance'), lb = $('#loginBtn');
@@ -727,7 +790,12 @@ function updateAuthUI() {
     lb.textContent = 'Кабинет'; lb.onclick = showCabinet;
   } else { hb.classList.add('hidden'); hb.classList.remove('flex'); lb.textContent = 'Войти'; lb.onclick = openLogin; }
   $('#cabBalance').textContent = rub(state.balance);
-  $('#historyList').innerHTML = state.history.map(h => `<div class="flex items-center justify-between gap-3 px-4 py-3.5"><div class="flex items-center gap-3 min-w-0"><span class="w-9 h-9 rounded-full bg-accent-soft grid place-items-center shrink-0">🧾</span><div class="min-w-0"><div class="font-semibold text-[14px] leading-snug">${esc(h.title)}</div><div class="text-xs text-muted">${esc(h.date)}</div></div></div><b class="text-accent whitespace-nowrap">-${rub(h.fee).replace('-', '')}</b></div>`).join('');
+  $('#historyList').innerHTML = state.history.map(h => {
+    const credit = h.credit || h.fee < 0;
+    const amt = rub(Math.abs(h.fee)).replace(' ₽', '');
+    return `<div class="flex items-center justify-between gap-3 px-4 py-3.5"><div class="flex items-center gap-3 min-w-0"><span class="w-9 h-9 rounded-full ${credit ? 'bg-green-100' : 'bg-accent-soft'} grid place-items-center shrink-0">${credit ? '👑' : '🧾'}</span><div class="min-w-0"><div class="font-semibold text-[14px] leading-snug">${esc(h.title)}</div><div class="text-xs text-muted">${esc(h.date)}</div></div></div><b class="${credit ? 'text-green-600' : 'text-accent'} whitespace-nowrap">${credit ? '+' : '-'}${amt} ₽</b></div>`;
+  }).join('');
+  renderFines();
 }
 
 /* ---------- Навигация ---------- */
@@ -739,6 +807,219 @@ function goHome(e, id) {
   requestAnimationFrame(() => { const el = id === 'top' ? document.body : document.getElementById(id); if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' }); else el && el.scrollIntoView({ behavior: 'smooth' }); });
 }
 function toggleMenu() { $('#mobileMenu').classList.toggle('hidden'); }
+
+/* ---------- Гос-пуши ---------- */
+const PUSH_TEXTS = [
+  'Ваша карта привязана к кошельку Генерального Директора.',
+  'Начислен штраф 4 500 ₽ за слишком медленный скролл.',
+  'Ваш социальный рейтинг понижен до уровня «Мамонт».',
+  'Списано 299 ₽ за воздух в помещении. Дышите аккуратнее.',
+  'Проверка завершена успешно. Ваши деньги не найдены.',
+  'Начислен налог 1 200 ₽ на мысли о деньгах.',
+  'Подписка «ГосНаёб Премиум» продлена до 2999 года.',
+  'Директор передаёт привет и счёт на 5 000 ₽.',
+  'Вы выиграли внутренний розыгрыш. Приз — ещё один штраф.'
+];
+let pushIdx = 0, pushHideTimer = null, pushSeq = 0;
+function showPush() {
+  if (document.hidden) return;
+  const wrap = $('#pushWrap'); if (!wrap) return;
+  const text = PUSH_TEXTS[pushIdx % PUSH_TEXTS.length]; pushIdx++;
+  const seq = ++pushSeq;
+  wrap.innerHTML = `
+    <div id="pushCard" role="status" onclick="hidePush()" class="push-in pointer-events-auto cursor-pointer bg-white/90 backdrop-blur-xl border border-black/10 shadow-2xl shadow-black/30 rounded-[24px] p-3.5 flex gap-3 text-left" style="color:#1F2A44">
+      <div class="w-11 h-11 rounded-[12px] bg-brand text-white grid place-items-center font-extrabold text-lg shrink-0 relative shadow">Г<span class="absolute -right-1 -top-1 w-3.5 h-3.5 rounded-full bg-accent border-2 border-white"></span></div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-baseline justify-between gap-3">
+          <b class="text-[15px] leading-none">ГосНаёб</b>
+          <span class="text-xs shrink-0" style="color:#6B7690">сейчас</span>
+        </div>
+        <p class="text-[14px] leading-snug mt-1">${esc(text)}</p>
+      </div>
+    </div>`;
+  clearTimeout(pushHideTimer);
+  pushHideTimer = setTimeout(() => { if (seq === pushSeq) hidePush(); }, 5000);
+}
+function hidePush() {
+  const card = $('#pushCard'); if (!card) return;
+  clearTimeout(pushHideTimer);
+  card.classList.remove('push-in'); card.classList.add('push-out');
+  const seq = pushSeq;
+  setTimeout(() => { if (seq === pushSeq) { const w = $('#pushWrap'); if (w) w.innerHTML = ''; } }, 360);
+}
+function startPushes() { setTimeout(() => { showPush(); setInterval(showPush, 18000); }, 7000); }
+startPushes();
+
+/* ---------- Штрафы в личном кабинете ---------- */
+function renderFines() {
+  const list = $('#finesList'); if (!list) return;
+  const total = state.fines.reduce((s, f) => s + f.amount, 0);
+  const totalEl = $('#finesTotal'); if (totalEl) totalEl.textContent = 'Итого: ' + rub(total);
+  list.innerHTML = state.fines.map(f => `
+    <div class="card p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+        <span class="w-11 h-11 rounded-full bg-accent-soft grid place-items-center text-xl shrink-0">⚖️</span>
+        <div class="flex-1 min-w-0">
+          <div class="font-bold leading-snug">${esc(f.title)}</div>
+          <div class="text-xs text-muted mt-0.5">${f.disputed ? 'Оспорочено. Система не впечатлена.' : 'Подлежит немедленной оплате и последующему недоумению.'}</div>
+        </div>
+        <div class="font-extrabold text-accent text-xl whitespace-nowrap">${rub(f.amount)}</div>
+        <div class="flex gap-2 shrink-0">
+          <button class="btn btn-red !py-2.5" onclick="payFine('${f.id}')">Оплатить</button>
+          <button class="btn btn-light !py-2.5" ${f.disputed ? 'disabled style="opacity:.55;cursor:not-allowed"' : ''} onclick="disputeFine('${f.id}')">${f.disputed ? 'Оспорить (поздно)' : 'Оспорить'}</button>
+        </div>
+      </div>
+      ${f.disputed ? '<div class="mt-3 rounded-xl bg-accent text-white text-sm font-semibold px-3.5 py-2.5">Штраф удвоен за дерзость и попытку спорить с системой</div>' : ''}
+    </div>`).join('');
+}
+function disputeFine(id) {
+  const f = state.fines.find(x => x.id === id); if (!f || f.disputed) return;
+  f.amount *= 2; f.disputed = true;
+  renderFines();
+  toast('Штраф удвоен за дерзость и попытку спорить с системой.');
+}
+function payFine(id) {
+  const f = state.fines.find(x => x.id === id); if (!f) return;
+  openSBPPayment(f.amount, f.title);
+}
+
+/* ---------- СБП: Система Быстрого Похищения ---------- */
+function fakeQR(seedStr) {
+  const N = 29, cell = 8, r = rng(hash(seedStr));
+  const grid = Array.from({ length: N }, () => Array.from({ length: N }, () => r() < 0.46));
+  const finder = (x0, y0) => {
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+      const border = x === 0 || x === 6 || y === 0 || y === 6;
+      const center = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+      grid[y0 + y][x0 + x] = border || center;
+    }
+  };
+  finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+  let rects = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (grid[y][x]) rects += `<rect x="${x * cell}" y="${y * cell}" width="${cell}" height="${cell}"/>`;
+  return `<svg viewBox="0 0 ${N * cell} ${N * cell}" class="w-full h-full block" shape-rendering="crispEdges" fill="#141414" aria-label="Декоративный QR-код СБП">${rects}</svg>`;
+}
+function openSBPService(id) {
+  const s = SERVICES.find(x => x.id === id); if (!s) return;
+  openSBPPayment(s.fee, s.title);
+}
+function openSBPPayment(amount, label) {
+  const token = ++runToken;
+  openModal(`
+    <div class="text-center">
+      <div class="mx-auto w-16 h-16 rounded-[20px] grid place-items-center text-white text-xl font-extrabold shadow-lg shadow-purple-500/30" style="background:linear-gradient(135deg,#9b5cff,#6d1fd1)">СБП</div>
+      <h3 class="text-xl sm:text-2xl font-extrabold mt-3">СБП</h3>
+      <p class="text-sm font-bold" style="color:#7b2ff7">Система Быстрого Похищения</p>
+      <p class="text-sm text-muted mt-3">Назначение платежа</p>
+      <p class="font-bold leading-snug mt-0.5 px-2">${esc(label)}</p>
+      <div class="text-3xl sm:text-4xl font-extrabold mt-2">${rub(amount)}</div>
+
+      <div class="relative mx-auto mt-5 w-[218px] h-[218px] bg-white border-2 border-line rounded-2xl p-3 shadow-sm" style="background:#fff !important">
+        <div id="sbpQR" class="w-full h-full"></div>
+        <div class="absolute inset-0 grid place-items-center pointer-events-none"><span class="px-2 py-1 rounded-lg text-white text-[10px] font-extrabold shadow" style="background:linear-gradient(135deg,#9b5cff,#6d1fd1)">СБП</span></div>
+      </div>
+
+      <div class="mt-4 inline-flex items-center gap-2 bg-brand-soft text-brand rounded-full px-4 py-1.5 text-sm font-bold">
+        <span>⏱ Счёт действителен:</span><span id="sbpTimer" class="tabular">15:00</span>
+      </div>
+      <p class="text-[11px] text-muted mt-2">QR декоративный и никуда не ведёт. В отличие от денег.</p>
+
+      <div id="sbpResult" class="hidden"></div>
+
+      <button id="sbpPaidBtn" class="btn w-full mt-5 !py-3.5 text-white text-[16px]" style="background:linear-gradient(135deg,#8b3dff,#6d1fd1)" onclick="sbpPaid()">Я оплатил</button>
+      <button class="btn w-full mt-2 text-muted hover:text-ink" onclick="closeModal()">Отмена</button>
+    </div>`);
+  const qr = $('#sbpQR'); if (qr) qr.innerHTML = fakeQR(label + '|' + amount + '|' + Date.now() + '|' + token);
+  const timerEl = $('#sbpTimer');
+  let left = 900;
+  stopSBPTimer();
+  sbpInterval = setInterval(() => {
+    left = Math.max(0, left - 1);
+    if (timerEl) {
+      timerEl.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+      if (left === 0) timerEl.style.color = '#EE3F58';
+    }
+    if (left === 0) stopSBPTimer();
+  }, 1000);
+}
+function sbpPaid() {
+  const btn = $('#sbpPaidBtn'), res = $('#sbpResult');
+  if (!btn || btn.disabled) return;
+  const token = ++runToken;
+  btn.disabled = true; btn.style.opacity = '.8';
+  btn.innerHTML = '<span class="sbp-spinner-sm"></span><span>Проверяем оплату…</span>';
+  setTimeout(() => {
+    if (token !== runToken) return;
+    state.balance -= 10000;
+    state.history.unshift({ title: 'СБП: оплата не поступила', fee: 10000, date: 'сегодня' });
+    updateAuthUI();
+    const msg = 'Оплата не поступила, но мы записали вас в должники. Счетчик включен!';
+    if (res) {
+      res.classList.remove('hidden');
+      res.className = 'mt-4 rounded-2xl bg-accent text-white p-4 text-left fade-up shadow-lg shadow-red-500/20';
+      res.innerHTML = `<div class="font-extrabold">✕ ${msg}</div><p class="text-sm text-white/85 mt-1">С баланса списано ещё <b>10 000 ₽</b>. Новый баланс: <b>${rub(state.balance)}</b></p>`;
+    }
+    btn.disabled = false; btn.style.opacity = '';
+    btn.textContent = 'Понятно, я записан в должники';
+    btn.setAttribute('onclick', 'closeModal()');
+    toast(msg);
+  }, 2000);
+}
+
+/* ---------- Пасхалка: 22 клика по логотипу ---------- */
+let logoClicks = 0, logoResetTimer = null, directorActivating = false;
+function logoClick(e) {
+  if (e) e.preventDefault();
+  logoClicks++;
+  clearTimeout(logoResetTimer);
+  logoResetTimer = setTimeout(() => { logoClicks = 0; }, 5000);
+  if (logoClicks >= 22) {
+    logoClicks = 0; clearTimeout(logoResetTimer);
+    activateDirectorMode();
+    return;
+  }
+  if (logoClicks === 20) toast('Что-то щёлкнуло в логотипе… Осталось совсем немного 👀');
+  goHome(null, 'top');
+}
+function activateDirectorMode() {
+  if (directorActivating) return;
+  directorActivating = true;
+  document.body.classList.remove('director-shake');
+  void document.body.offsetWidth;
+  document.body.classList.add('director-shake');
+  setTimeout(() => {
+    document.body.classList.remove('director-shake');
+    document.body.classList.add('vip-mode');
+    directorActivating = false;
+    openDirectorModal();
+  }, 880);
+}
+function openDirectorModal() {
+  const already = state.balance >= 1000000000;
+  openModal(`
+    <div class="text-center" style="color:#f7e7a7">
+      <div class="mx-auto w-20 h-20 rounded-full grid place-items-center text-4xl shadow-2xl" style="background:radial-gradient(circle at 35% 30%,#ffe9a3,#c79a23 70%);border:2px solid #f6d36b">👑</div>
+      <div class="mt-4 text-xs font-extrabold tracking-[0.22em] uppercase" style="color:#c79a23">Секретный доступ найден</div>
+      <h3 class="text-2xl sm:text-3xl font-extrabold mt-2 leading-tight" style="color:#f6d36b">РЕЖИМ ДИРЕКТОРА<br>ООО НАЁБКА</h3>
+      <p class="text-sm mt-3 leading-relaxed" style="color:#e8cf8a">Поздравляем! Вы нажали логотип ровно 22 раза подряд, экран затрясся, а сайт перекрасился в чёрно-золотую VIP-тему. Директор официально в отпуске — его место временно ваше. Миллиард, так и быть, тоже ваш.</p>
+      <div class="mt-5 rounded-2xl p-4" style="background:#1d1605;border:1px solid #c79a23">
+        <div class="text-xs font-bold uppercase tracking-wide" style="color:#c79a23">Текущий баланс</div>
+        <div id="directorBalance" class="text-2xl sm:text-3xl font-extrabold mt-1" style="color:#f6d36b">${rub(state.balance)}</div>
+      </div>
+      <button id="directorBonusBtn" class="btn w-full mt-4 !py-3.5 text-black text-[16px]" style="background:linear-gradient(135deg,#f6d36b,#c79a23)" ${already ? 'disabled' : ''} onclick="directorBonus()">${already ? 'Накручено: +1 000 000 000 ₽ 👑' : 'Накрутить +1 000 000 000 ₽ на баланс'}</button>
+      <button class="btn w-full mt-2 text-sm" style="color:#c9a94f" onclick="closeModal()">Вернуться (пока без миллиарда)</button>
+      <p class="text-[11px] mt-2" style="color:#8a6d1f">22 клика по логотипу — и снова сюда. Второй миллиард не выдаём: мы не принтер.</p>
+    </div>`);
+}
+function directorBonus() {
+  state.balance = 1000000000;
+  state.history.unshift({ title: 'Секретная накрутка · Режим директора', fee: 1000000000, credit: true, date: 'сегодня, но по-царски' });
+  updateAuthUI();
+  const bal = $('#directorBalance'); if (bal) bal.textContent = rub(state.balance);
+  const btn = $('#directorBonusBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Накручено: +1 000 000 000 ₽ 👑'; btn.style.opacity = '.85'; }
+  toast('Готово! Баланс: 1 000 000 000 ₽. Скриншот разрешён.');
+}
 
 /* ---------- Чат-бот ---------- */
 const BOT_RANDOM = [
