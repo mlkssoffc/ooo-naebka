@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ГосНаёб — портал от ООО Наёбка</title>
+<meta name="description" content="ГосНаёб — пародийный портал государственных услуг от ООО «Наёбка». Все совпадения случайны, все деньги — тоже.">
+<meta name="theme-color" content="#0D4CD3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-brand: #0D4CD3;
+    --color-brand-dark: #0A3AA6;
+    --color-brand-soft: #EAF0FD;
+    --color-accent: #EE3F58;
+    --color-accent-soft: #FFEDEF;
+    --color-ink: #1F2A44;
+    --color-muted: #6B7690;
+    --color-line: #E3E8F2;
+    --color-bg: #F4F6FB;
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+</style>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1F2A44; background: #fff; -webkit-tap-highlight-color: transparent; }
+  .inp { width: 100%; border: 1.5px solid #E3E8F2; background: #fff; border-radius: 12px; padding: 12px 14px; font-size: 16px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  .inp:focus { border-color: #0D4CD3; box-shadow: 0 0 0 4px rgba(13,76,211,.12); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; border-radius: 12px; padding: 12px 20px; transition: transform .1s, background .15s, box-shadow .15s; cursor: pointer; text-align: center; }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: #0D4CD3; color: #fff; }
+  .btn-primary:hover { background: #0A3AA6; }
+  .btn-light { background: #EAF0FD; color: #0D4CD3; }
+  .btn-light:hover { background: #dbe6fc; }
+  .btn-red { background: #EE3F58; color: #fff; }
+  .btn-red:hover { background: #d9304a; }
+  .card { background: #fff; border: 1px solid #E3E8F2; border-radius: 20px; }
+  .svc-card { transition: transform .18s, box-shadow .18s, border-color .18s; cursor: pointer; }
+  .svc-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px -12px rgba(13,76,211,.35); border-color: #b9ccf6; }
+  .svc-card:hover .svc-arrow { transform: translateX(4px); background: #0D4CD3; color: #fff; }
+  .svc-arrow { transition: all .18s; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px);} to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(10px);} to { opacity: 1; transform: none; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes stampIn { 0% { opacity: 0; transform: scale(2.4) rotate(-40deg);} 60% { opacity: .95; transform: scale(.95) rotate(-12deg);} 100% { opacity: .88; transform: scale(1) rotate(-12deg);} }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  @keyframes stripes { from { background-position: 0 0; } to { background-position: 40px 0; } }
+  .fade-up { animation: fadeUp .45s ease both; }
+  .pop { animation: pop .25s ease both; }
+  .spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid #EAF0FD; border-top-color: #0D4CD3; animation: spin .9s linear infinite; }
+  .progress { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.3) 0 10px, transparent 10px 20px); background-size: 40px 40px; animation: stripes .8s linear infinite; }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6B7690; margin: 0 2px; animation: blink 1.2s infinite; }
+  .dot:nth-child(2) { animation-delay: .2s; } .dot:nth-child(3) { animation-delay: .4s; }
+
+  .stamp { animation: stampIn .6s .25s cubic-bezier(.2,.9,.3,1.2) both; mix-blend-mode: multiply; filter: drop-shadow(0 0 .5px #1747c9); }
+  .cert { position: relative; background: #fff; background-image: radial-gradient(circle at 20% 0%, rgba(13,76,211,.05), transparent 50%); border: 2px solid #0D4CD3; border-radius: 14px; padding: 18px; overflow: hidden; }
+  .cert::before { content: ""; position: absolute; inset: 6px; border: 1px dashed rgba(13,76,211,.45); border-radius: 9px; pointer-events: none; }
+  .watermark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 64px; color: rgba(13,76,211,.045); transform: rotate(-20deg); pointer-events: none; white-space: nowrap; }
+
+  .scroll-thin::-webkit-scrollbar { width: 6px; } .scroll-thin::-webkit-scrollbar-thumb { background: #cfd8ea; border-radius: 6px; }
+  input[type=range] { accent-color: #0D4CD3; width: 100%; }
+  input[type=radio], input[type=checkbox] { accent-color: #0D4CD3; width: 18px; height: 18px; flex-shrink: 0; }
+  body.lock { overflow: hidden; }
+  .hero-bg { background: radial-gradient(circle at 85% 10%, rgba(255,255,255,.18), transparent 40%), radial-gradient(circle at 0% 100%, rgba(238,63,88,.35), transparent 45%), linear-gradient(135deg, #0D4CD3 0%, #0A3AA6 100%); }
+  .bubble-bot { background: #F1F4FB; border-radius: 16px 16px 16px 4px; }
+  .bubble-me { background: #0D4CD3; color: #fff; border-radius: 16px 16px 4px 16px; }
+</style>
+</head>
+<body class="bg-white antialiased">
+
+<!-- ============ ШАПКА ============ -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
+    <a href="#top" onclick="goHome(event,'top')" class="flex items-center gap-2.5 shrink-0">
+      <span class="w-10 h-10 rounded-xl bg-brand text-white grid place-items-center font-extrabold text-lg relative">Г<span class="absolute -right-0.5 -top-0.5 w-3 h-3 rounded-full bg-accent border-2 border-white"></span></span>
+      <span class="leading-tight">
+        <span class="block font-extrabold text-[17px] tracking-tight text-ink">Гос<span class="text-accent">Наёб</span></span>
+        <span class="hidden sm:block text-[11px] text-muted -mt-0.5">портал от ООО «Наёбка»</span>
+      </span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-1 ml-6 text-[15px] font-medium">
+      <a href="#services" onclick="goHome(event,'services')" class="px-3 py-2 rounded-lg hover:bg-brand-soft hover:text-brand">Услуги</a>
+      <a href="#leaders" onclick="goHome(event,'leaders')" class="px-3 py-2 rounded-lg hover:bg-brand-soft hover:text-brand">Руководство</a>
+      <a href="#about" onclick="goHome(event,'about')" class="px-3 py-2 rounded-lg hover:bg-brand-soft hover:text-brand">О портале</a>
+      <button onclick="openChat()" class="px-3 py-2 rounded-lg hover:bg-brand-soft hover:text-brand">Помощь</button>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      <span class="hidden lg:flex items-center gap-1 text-xs text-muted mr-2"><span class="w-2 h-2 rounded-full bg-accent"></span>Москва и область (и ещё немного)</span>
+      <button id="headBalance" onclick="showCabinet()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-accent-soft text-accent font-bold text-sm"></button>
+      <button id="loginBtn" onclick="openLogin()" class="btn btn-primary !py-2.5 !px-5 text-[15px]">Войти</button>
+      <button id="burger" onclick="toggleMenu()" class="md:hidden w-10 h-10 grid place-items-center rounded-xl bg-brand-soft text-brand" aria-label="Меню">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-white px-4 py-2 text-[16px] font-medium">
+    <a href="#services" onclick="goHome(event,'services');toggleMenu()" class="block py-3 border-b border-line">Услуги</a>
+    <a href="#leaders" onclick="goHome(event,'leaders');toggleMenu()" class="block py-3 border-b border-line">Руководство</a>
+    <a href="#about" onclick="goHome(event,'about');toggleMenu()" class="block py-3 border-b border-line">О портале</a>
+    <button onclick="toggleMenu();openChat()" class="block w-full text-left py-3">Помощь (Скам на связи)</button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ ЛЕНДИНГ ============ -->
+<div id="landing">
+
+  <!-- HERO -->
+  <section class="max-w-6xl mx-auto px-4 pt-5 sm:pt-8">
+    <div class="hero-bg rounded-[28px] text-white p-6 sm:p-10 lg:p-14 relative overflow-hidden">
+      <div class="absolute -right-6 -bottom-8 text-[170px] sm:text-[260px] leading-none opacity-15 select-none pointer-events-none">🏛️</div>
+      <div class="relative max-w-2xl fade-up">
+        <span class="inline-flex items-center gap-2 bg-white/15 rounded-full px-3 py-1 text-xs sm:text-sm font-semibold mb-4">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span> Единый портал сомнительных услуг
+        </span>
+        <h1 class="text-[30px] leading-[1.1] sm:text-5xl font-extrabold tracking-tight">Все услуги в одном месте.<br><span class="text-[#FFC4CC]">Кроме ваших денег — они уже у нас.</span></h1>
+        <p class="mt-4 text-white/85 text-[15px] sm:text-lg max-w-xl">Оформляйте справки, переписывайте имущество и проверяйте долги, не вставая с дивана. И не вставая с кредита.</p>
+
+        <div class="mt-6 bg-white rounded-2xl p-1.5 flex items-center gap-1.5 shadow-xl shadow-black/10 max-w-xl">
+          <svg class="ml-3 shrink-0 text-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Найти услугу: справка, квартира, долги…" class="flex-1 min-w-0 px-2 py-3 text-ink text-[16px] outline-none bg-transparent" oninput="filterServices(this.value)">
+          <button onclick="document.getElementById('services').scrollIntoView()" class="btn btn-primary !py-3 !px-5 hidden sm:inline-flex">Найти</button>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm">
+          <button onclick="setSearch('справка')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">справка</button>
+          <button onclick="setSearch('квартира')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">квартира</button>
+          <button onclick="setSearch('долги')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">долги</button>
+          <button onclick="setSearch('отсрочка')" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25">отсрочка</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Информер -->
+    <div class="mt-4 card p-4 flex items-start gap-3 border-l-4 !border-l-accent">
+      <span class="w-9 h-9 rounded-full bg-accent-soft text-accent grid place-items-center font-extrabold shrink-0">!</span>
+      <p class="text-[14px] sm:text-[15px]"><b>Важная информация.</b> В связи с техническими работами, отсутствием технических работников и присутствием технических проблем портал работает в штатном нештатном режиме. Приносим извинения. Нет, не приносим.</p>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section id="services" class="max-w-6xl mx-auto px-4 pt-12 sm:pt-16">
+    <div class="flex items-end justify-between gap-4 mb-5">
+      <div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Популярные услуги</h2>
+        <p class="text-muted mt-1 text-sm sm:text-base">То, что граждане оформляют чаще всего. Не по своей воле — по нашей.</p>
+      </div>
+    </div>
+    <div id="servicesGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    <p id="noResults" class="hidden card p-6 text-center text-muted mt-4">По вашему запросу ничего не найдено. Но деньги мы всё равно возьмём.</p>
+  </section>
+
+  <!-- ЦИФРЫ -->
+  <section id="about" class="max-w-6xl mx-auto px-4 pt-12 sm:pt-16">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="card p-5"><div class="text-3xl sm:text-4xl font-extrabold text-brand">142 млн</div><p class="text-sm text-muted mt-1">граждан, которые так и не поняли, что здесь происходит</p></div>
+      <div class="card p-5"><div class="text-3xl sm:text-4xl font-extrabold text-accent">0 ₽</div><p class="text-sm text-muted mt-1">возвращено пользователям за всё время работы</p></div>
+      <div class="card p-5"><div class="text-3xl sm:text-4xl font-extrabold text-brand">99,9%</div><p class="text-sm text-muted mt-1">заявлений «в обработке». Остальные 0,1% — «на доработке»</p></div>
+      <div class="card p-5"><div class="text-3xl sm:text-4xl font-extrabold text-accent">24/7</div><p class="text-sm text-muted mt-1">режим работы. Ответа ждите 24/7 тоже</p></div>
+    </div>
+  </section>
+
+  <!-- РУКОВОДСТВО -->
+  <section id="leaders" class="max-w-6xl mx-auto px-4 pt-12 sm:pt-16">
+    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Руководство ведомства</h2>
+    <p class="text-muted mt-1 mb-6 text-sm sm:text-base">Люди, которые принимают решения. Чаще всего — не в вашу пользу.</p>
+
+    <div class="grid gap-5 md:grid-cols-2">
+
+      <!-- ===== КАРТОЧКА 1: ГЕНЕРАЛЬНЫЙ ДИРЕКТОР =====
+           ФОТО: вставьте ссылку в скрипте внизу файла, в объекте PHOTO_URLS → ceo
+           ФИО и регалии можно править прямо здесь в HTML. -->
+      <article class="card overflow-hidden flex flex-col sm:flex-row">
+        <div class="sm:w-2/5 shrink-0 relative bg-brand-soft min-h-[260px] sm:min-h-0">
+          <img data-photo="ceo" src="" alt="Генеральный директор" class="absolute inset-0 w-full h-full object-cover hidden">
+          <div data-placeholder="ceo" class="absolute inset-0 grid place-items-center text-center p-4">
+            <div>
+              <svg class="mx-auto text-brand/40" width="96" height="96" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>
+              <p class="text-xs font-semibold text-brand/70 mt-2 border border-dashed border-brand/40 rounded-lg px-2 py-1">Здесь будет фото<br>Генерального директора</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex-1">
+          <span class="inline-block text-xs font-bold text-white bg-brand rounded-full px-3 py-1">Генеральный директор</span>
+          <!-- ↓↓↓ ФИО: замените на настоящее -->
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-3 leading-tight" data-name="ceo">Кидалов Аферий Мошенович</h3>
+          <p class="text-sm text-muted mt-1">Председатель совета директоров, он же совет, он же директор</p>
+          <ul class="mt-4 space-y-2 text-[14px]">
+            <li class="flex gap-2"><span class="text-accent">★</span> Заслуженный обещальщик Российской Федерации</li>
+            <li class="flex gap-2"><span class="text-accent">★</span> Кавалер ордена «За безвозвратный заём» I степени</li>
+            <li class="flex gap-2"><span class="text-accent">★</span> Автор монографии «Деньги завтра: теория и практика»</li>
+            <li class="flex gap-2"><span class="text-accent">★</span> Почётный председатель комитета «Щас отдам»</li>
+            <li class="flex gap-2"><span class="text-accent">★</span> Обладатель чёрного пояса по уходу от налогов</li>
+          </ul>
+          <p class="mt-4 text-[13px] italic text-muted border-l-2 border-accent pl-3">«Мы работаем для людей. Желательно — для состоятельных».</p>
+        </div>
+      </article>
+
+      <!-- ===== КАРТОЧКА 2: ЗАМЕСТИТЕЛЬ ПО МУТНЫМ СХЕМАМ =====
+           ФОТО: вставьте ссылку в скрипте внизу файла, в объекте PHOTO_URLS → deputy -->
+      <article class="card overflow-hidden flex flex-col sm:flex-row">
+        <div class="sm:w-2/5 shrink-0 relative bg-accent-soft min-h-[260px] sm:min-h-0">
+          <img data-photo="deputy" src="" alt="Заместитель по мутным схемам" class="absolute inset-0 w-full h-full object-cover hidden">
+          <div data-placeholder="deputy" class="absolute inset-0 grid place-items-center text-center p-4">
+            <div>
+              <svg class="mx-auto text-accent/40" width="96" height="96" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>
+              <p class="text-xs font-semibold text-accent/80 mt-2 border border-dashed border-accent/40 rounded-lg px-2 py-1">Здесь будет фото<br>Заместителя</p>
+            </div>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6 flex-1">
+          <span class="inline-block text-xs font-bold text-white bg-accent rounded-full px-3 py-1">Заместитель по мутным схемам</span>
+          <!-- ↓↓↓ ФИО: замените на настоящее -->
+          <h3 class="text-xl sm:text-2xl font-extrabold mt-3 leading-tight" data-name="deputy">Тёмников Схемий Откатович</h3>
+          <p class="text-sm text-muted mt-1">Куратор направлений «Серая зона» и «Это не мы»</p>
+          <ul class="mt-4 space-y-2 text-[14px]">
+            <li class="flex gap-2"><span class="text-brand">★</span> Доктор наук в области серых зон</li>
+            <li class="flex gap-2"><span class="text-brand">★</span> Мастер спорта международного класса по уходу от ответа</li>
+            <li class="flex gap-2"><span class="text-brand">★</span> Лауреат премии «Золотой откат» (трижды, неофициально)</li>
+            <li class="flex gap-2"><span class="text-brand">★</span> Член Академии «Там всё сложно»</li>
+            <li class="flex gap-2"><span class="text-brand">★</span> Единственный, кто читал договор. И сразу забыл</li>
+          </ul>
+          <p class="mt-4 text-[13px] italic text-muted border-l-2 border-brand pl-3">«Схема не мутная. Это вы смотрите под неправильным углом».</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- БАННЕР -->
+  <section class="max-w-6xl mx-auto px-4 pt-12 sm:pt-16">
+    <div class="rounded-[24px] bg-ink text-white p-6 sm:p-10 flex flex-col md:flex-row md:items-center gap-5 justify-between relative overflow-hidden">
+      <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-accent/25 blur-2xl"></div>
+      <div class="relative">
+        <h3 class="text-xl sm:text-3xl font-extrabold">Мобильное приложение «ГосНаёб»</h3>
+        <p class="text-white/70 mt-2 max-w-xl text-sm sm:text-base">Теперь нас можно носить в кармане. А мы вас — уже носим. Скачайте и разрешите доступ к камере, микрофону, контактам и накоплениям.</p>
+      </div>
+      <div class="relative flex flex-wrap gap-2">
+        <button onclick="toast('Приложение загружено. Вы нам ничего не должны. Пока.')" class="btn bg-white text-ink">App Store*</button>
+        <button onclick="toast('Google Play отказал: «Это слишком даже для нас»')" class="btn bg-white/15 text-white">Google Play*</button>
+      </div>
+    </div>
+    <p class="text-xs text-muted mt-2">* Не существует.</p>
+  </section>
+</div>
+
+<!-- ============ ЛИЧНЫЙ КАБИНЕТ ============ -->
+<div id="cabinet" class="hidden max-w-6xl mx-auto px-4 py-6 sm:py-10 min-h-[70vh]">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <div class="flex items-center gap-3">
+      <div class="w-14 h-14 rounded-full bg-brand text-white grid place-items-center text-xl font-extrabold">ГД</div>
+      <div>
+        <h2 class="text-xl sm:text-3xl font-extrabold leading-tight">Здравствуйте, Гражданин Должников!</h2>
+        <p class="text-sm text-muted">Личный кабинет · подтверждённая запись (подтверждена нами, без вас)</p>
+      </div>
+    </div>
+    <button onclick="logout()" class="btn btn-light !py-2.5">Выйти</button>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-3">
+    <div class="lg:col-span-2 rounded-[24px] p-6 sm:p-8 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#EE3F58,#B5173A)">
+      <div class="absolute -right-8 -bottom-10 text-[150px] opacity-15 select-none">💸</div>
+      <p class="text-white/85 font-semibold text-sm">Баланс лицевого счёта</p>
+      <div id="cabBalance" class="text-[40px] sm:text-6xl font-extrabold tracking-tight mt-1">-67 000 ₽</div>
+      <p class="text-white/85 text-sm mt-2 max-w-md">Это не ошибка. Это стабильность. Ваш долг растёт строго по графику, утверждённому директором.</p>
+      <div class="mt-5 flex flex-wrap gap-2 relative">
+        <button onclick="toast('Пополнение невозможно: вы не являетесь директором ООО «Наёбка»')" class="btn bg-white text-accent">Пополнить</button>
+        <button onclick="toast('Рассрочка одобрена на 99 лет под 99% годовых. Поздравляем!')" class="btn bg-white/20 text-white">Оформить рассрочку</button>
+        <button onclick="toast('Списание долга доступно только руководству')" class="btn bg-white/20 text-white">Списать долг</button>
+      </div>
+    </div>
+    <div class="card p-5">
+      <h3 class="font-extrabold text-lg">Уведомления <span class="text-xs align-middle ml-1 bg-accent text-white rounded-full px-2 py-0.5">3</span></h3>
+      <ul class="mt-3 space-y-3 text-[14px]">
+        <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-accent-soft grid place-items-center shrink-0">⚠️</span><span>Вам начислен штраф за отсутствие штрафов.</span></li>
+        <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-brand-soft grid place-items-center shrink-0">📬</span><span>Ваше обращение №1 рассмотрено. Обращение №1 отклонено.</span></li>
+        <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-brand-soft grid place-items-center shrink-0">🎂</span><span>Поздравляем с годовщиной вашего долга! Подарок — ещё один долг.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="text-xl sm:text-2xl font-extrabold mt-8 mb-3">Быстрые услуги</h3>
+  <div id="cabServices" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+  <h3 class="text-xl sm:text-2xl font-extrabold mt-8 mb-3">История операций</h3>
+  <div class="card divide-y divide-line overflow-hidden" id="historyList"></div>
+</div>
+
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer class="mt-16 bg-bg border-t border-line">
+  <div class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-[14px]">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-9 h-9 rounded-xl bg-brand text-white grid place-items-center font-extrabold">Г</span>
+          <span class="font-extrabold text-lg">Гос<span class="text-accent">Наёб</span></span>
+        </div>
+        <p class="text-muted">Портал от ООО «Наёбка». ИНН 0000000000, ОГРН 1337228322, КПП «как получится».</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-3">Услуги</h4>
+        <ul class="space-y-2 text-muted">
+          <li><a href="#services" onclick="goHome(event,'services')" class="hover:text-brand">Справки и выписки</a></li>
+          <li><a href="#services" onclick="goHome(event,'services')" class="hover:text-brand">Имущество (чужое)</a></li>
+          <li><a href="#services" onclick="goHome(event,'services')" class="hover:text-brand">Отсрочки и рассрочки</a></li>
+          <li><a href="#services" onclick="goHome(event,'services')" class="hover:text-brand">Долги и штрафы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-3">О портале</h4>
+        <ul class="space-y-2 text-muted">
+          <li><a href="#leaders" onclick="goHome(event,'leaders')" class="hover:text-brand">Руководство</a></li>
+          <li><button onclick="toast('Вакансий нет. Есть только должности виноватых.')" class="hover:text-brand">Вакансии</button></li>
+          <li><button onclick="toast('Пресс-центр временно не отвечает и не отвечает за слова')" class="hover:text-brand">Пресс-центр</button></li>
+          <li><button onclick="toast('Политика конфиденциальности: у нас нет от вас секретов')" class="hover:text-brand">Политика конфиденциальности</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-3">Служба поддержки</h4>
+        <p class="text-2xl font-extrabold text-brand">8 800 000-00-00</p>
+        <p class="text-muted mt-1">Звонок бесплатный. Ожидание — платное.</p>
+        <button onclick="openChat()" class="btn btn-light !py-2 mt-3 text-sm">Написать Скаму</button>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-2xl border-2 border-dashed border-accent bg-white p-4 sm:p-5 flex gap-3">
+      <span class="text-2xl">🎭</span>
+      <p class="text-[13px] sm:text-sm text-ink"><b class="text-accent">ДИСКЛЕЙМЕР.</b> Данный сайт является исключительно шуточной пародией и не имеет никакого отношения к настоящим государственным органам и порталу «Госуслуги». Все персонажи, организации, справки, печати и долги вымышлены. Любые совпадения — случайны, а если вам кажется, что вы узнали реальность — обратитесь к врачу, а лучше к юристу. Справки с этого сайта не имеют юридической силы, а мамонтом вас никто не признает (наверное).</p>
+    </div>
+
+    <div class="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row justify-between gap-2 text-xs text-muted">
+      <span>© 2025–∞ ООО «Наёбка». Все права защищены. Ваши — нет.</span>
+      <span>Сделано с юмором. Работает на честном слове.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ МОДАЛКА ============ -->
+<div id="modal" class="hidden fixed inset-0 z-[80] bg-ink/60 backdrop-blur-sm p-0 sm:p-6 overflow-y-auto" onclick="if(event.target===this)closeModal()">
+  <div class="min-h-full flex items-end sm:items-center justify-center">
+    <div id="modalBox" class="pop bg-white w-full sm:max-w-xl rounded-t-[28px] sm:rounded-[28px] shadow-2xl relative max-h-[94vh] overflow-y-auto scroll-thin">
+      <button onclick="closeModal()" class="absolute right-3 top-3 w-9 h-9 rounded-full bg-bg hover:bg-line grid place-items-center z-10" aria-label="Закрыть">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <div id="modalContent" class="p-5 sm:p-8"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ЧАТ-БОТ ============ -->
+<div id="chatWrap" class="fixed z-[60] right-3 bottom-3 sm:right-5 sm:bottom-5 flex flex-col items-end gap-3" style="padding-bottom:env(safe-area-inset-bottom)">
+  <div id="chatPanel" class="hidden pop card shadow-2xl w-[calc(100vw-24px)] sm:w-[370px] h-[min(560px,calc(100dvh-100px))] flex flex-col overflow-hidden !rounded-[22px]">
+    <div class="bg-brand text-white px-4 py-3 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-white/20 grid place-items-center text-xl relative">🤖<span class="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-green-400 border-2 border-brand"></span></div>
+      <div class="flex-1 leading-tight">
+        <div class="font-bold">Помощник Скам</div>
+        <div class="text-xs text-white/75">онлайн · отвечает, но не по делу</div>
+      </div>
+      <button onclick="closeChat()" class="w-8 h-8 rounded-full hover:bg-white/15 grid place-items-center" aria-label="Закрыть чат">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div id="chatLog" class="flex-1 overflow-y-auto scroll-thin p-3 space-y-2.5 bg-white"></div>
+    <div class="px-3 pt-1 flex gap-1.5 overflow-x-auto text-xs whitespace-nowrap" id="chatChips">
+      <button class="chip px-3 py-1.5 rounded-full bg-brand-soft text-brand font-semibold">Где моя справка?</button>
+      <button class="chip px-3 py-1.5 rounded-full bg-brand-soft text-brand font-semibold">Почему минус?</button>
+      <button class="chip px-3 py-1.5 rounded-full bg-brand-soft text-brand font-semibold">Привет</button>
+    </div>
+    <form id="chatForm" class="p-3 flex gap-2">
+      <input id="chatInput" type="text" autocomplete="off" placeholder="Напишите сообщение…" class="inp !py-2.5">
+      <button class="btn btn-primary !px-4" aria-label="Отправить"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-6.8l9-1.7-9-1.7V3.5L22 12z"/></svg></button>
+    </form>
+  </div>
+  <button id="chatFab" onclick="toggleChat()" class="relative h-14 pl-4 pr-5 rounded-full bg-accent text-white shadow-xl shadow-accent/40 flex items-center gap-2 font-bold hover:scale-105 transition-transform">
+    <span class="text-2xl">💬</span><span class="hidden sm:inline">Помощник Скам</span>
+    <span id="chatBadge" class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-brand text-white text-xs grid place-items-center border-2 border-white">1</span>
+  </button>
+</div>
+
+<!-- ТОСТ -->
+<div id="toast" class="fixed z-[100] left-1/2 top-20 -translate-x-1/2 max-w-[92vw] sm:max-w-md bg-ink text-white text-sm px-4 py-3 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-all duration-300 -translate-y-3"></div>
+
+<script>
+/* ==========================================================================
+   ▼▼▼  СЮДА ВСТАВЛЯЙТЕ ССЫЛКИ НА ФОТО РУКОВОДСТВА  ▼▼▼
+   Пример:  ceo: "https://site.ru/photos/director.jpg"
+   Можно и локальный файл рядом с index.html:  ceo: "director.jpg"
+   Пока строка пустая — показывается заглушка.
+   ========================================================================== */
+const PHOTO_URLS = {
+  ceo:    "",   // ← фото Генерального директора
+  deputy: ""    // ← фото Заместителя по мутным схемам
+};
+/* ▲▲▲  КОНЕЦ НАСТРОЕК ФОТО  ▲▲▲ */
+
+/* ---------- Утилиты ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rub = n => (n < 0 ? '-' : '') + Math.abs(n).toLocaleString('ru-RU').replace(/\u00a0|\u202f/g, ' ') + ' ₽';
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const fmtDate = d => d.toLocaleDateString('ru-RU', { day: '2-digit', month: 'long', year: 'numeric' });
+const docNo = () => String(Math.floor(Math.random() * 9e5 + 1e5)) + '-' + pick(['НБ', 'ЛХ', 'КД', 'МТ', 'ХЗ']);
+function hash(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; } return h >>> 0; }
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg;
+  t.classList.remove('opacity-0', '-translate-y-3'); 
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('opacity-0', '-translate-y-3'), 3400);
+}
+
+/* ---------- Фото руководства ---------- */
+function applyPhotos() {
+  Object.entries(PHOTO_URLS).forEach(([key, url]) => {
+    const img = $(`img[data-photo="${key}"]`), ph = $(`[data-placeholder="${key}"]`);
+    if (!img || !ph) return;
+    if (url && url.trim()) {
+      img.onload = () => { img.classList.remove('hidden'); ph.classList.add('hidden'); };
+      img.onerror = () => { img.classList.add('hidden'); ph.classList.remove('hidden'); };
+      img.src = url.trim();
+    }
+  });
+}
+
+/* ---------- Состояние ---------- */
+const state = { auth: false, balance: -67000, history: [
+  { title: 'Комиссия за комиссию', fee: 340, date: '12 марта' },
+  { title: 'Госпошлина за госпошлину', fee: 2100, date: '28 февраля' },
+  { title: 'Штраф за вопрос «почему так дорого»', fee: 1200, date: '3 февраля' },
+  { title: 'Годовое обслуживание вашего оптимизма', fee: 9900, date: '1 января' }
+]};
+
+/* ---------- Печать (SVG) ---------- */
+let stampN = 0;
+function stamp(center = 'ПРОВЕРЕНО', sub = 'ВРОДЕ КАК') {
+  const id = 'sp' + (++stampN), c = '#1747c9';
+  return `<svg class="stamp" viewBox="0 0 200 200" width="150" height="150" aria-hidden="true">
+    <defs><path id="${id}" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+    <circle cx="100" cy="100" r="96" fill="none" stroke="${c}" stroke-width="4"/>
+    <circle cx="100" cy="100" r="89" fill="none" stroke="${c}" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="52" fill="none" stroke="${c}" stroke-width="2"/>
+    <text font-family="Inter,Arial" font-size="11.5" font-weight="800" fill="${c}" textLength="440" lengthAdjust="spacing"><textPath href="#${id}">ООО «НАЁБКА» • ГОСНАЁБ • ДЕЙСТВИТЕЛЬНО ДО ПЕРВОЙ ПРОВЕРКИ •</textPath></text>
+    <text x="100" y="92" text-anchor="middle" font-family="Inter,Arial" font-size="${center.length > 9 ? 13 : 16}" font-weight="800" fill="${c}">${esc(center)}</text>
+    <text x="100" y="112" text-anchor="middle" font-family="Inter,Arial" font-size="11" font-weight="700" fill="${c}">★ ${esc(sub)} ★</text>
+    <text x="100" y="128" text-anchor="middle" font-family="Inter,Arial" font-size="8" font-weight="600" fill="${c}">№ ${Math.floor(Math.random() * 9000 + 1000)}</text>
+  </svg>`;
+}
+function certWrap(title, bodyHtml, stampText, stampSub) {
+  return `<div class="cert">
+    <div class="watermark">ГОСНАЁБ</div>
+    <div class="relative">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-9 h-9 rounded-lg bg-brand text-white grid place-items-center font-extrabold">Г</span>
+        <div class="leading-tight"><div class="font-extrabold text-sm">ГосНаёб · ООО «Наёбка»</div><div class="text-[11px] text-muted">Электронный документ · № ${docNo()}</div></div>
+      </div>
+      <h3 class="text-center text-lg sm:text-xl font-extrabold uppercase tracking-wide text-brand leading-tight">${title}</h3>
+      <div class="mt-3 text-[14px] leading-relaxed">${bodyHtml}</div>
+      <div class="mt-4 flex items-end justify-between gap-2">
+        <div class="text-[12px] text-muted">
+          <div>Дата выдачи: <b class="text-ink">${fmtDate(new Date())}</b></div>
+          <div class="mt-2 italic font-semibold text-ink" style="font-family:'Brush Script MT','Segoe Script',cursive;font-size:22px">Кидалов А.М.</div>
+          <div class="border-t border-ink/40 pt-0.5">Генеральный директор</div>
+        </div>
+        <div class="-mb-3 -mr-1">${stamp(stampText, stampSub)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- Услуги ---------- */
+const SERVICES = [
+  {
+    id: 'mammoth', icon: '🦣', title: 'Справка о том, что вы не мамонт',
+    desc: 'Официально подтверждаем вашу принадлежность к современному виду. С печатью и без гарантий.',
+    fee: 299, time: '3 мин', keywords: 'справка мамонт бивни',
+    fields: [
+      { name: 'name', label: 'ФИО (полностью, включая прозвища)', type: 'text', placeholder: 'Иванов Иван Иванович' },
+      { name: 'tusks', label: 'Количество бивней', type: 'select', options: ['0 (и слава богу)', '1 (подозрительно)', '2 (классика)', '4 (мы всё поняли)'] },
+      { name: 'fur', label: 'Наличие густой шерсти', type: 'radio', options: ['Нет', 'Немного', 'Да, и мне тепло'] },
+      { name: 'era', label: 'Эпоха, в которую вы себя чувствуете', type: 'select', options: ['Современная', 'Конец 90-х', 'Ледниковый период', 'Понедельник'] }
+    ],
+    result(d) {
+      const t = d.tusks[0], bad = t !== '0' || d.fur === 'Да, и мне тепло' || d.era === 'Ледниковый период';
+      const verdict = bad
+        ? `<b>Однако</b> экспертная комиссия отмечает наличие признаков, <i>отдалённо</i> напоминающих мамонта (${d.tusks.toLowerCase()}, шерсть: ${d.fur.toLowerCase()}, самоощущение: ${d.era.toLowerCase()}). В порядке исключения справка выдана.`
+        : `Признаки принадлежности к семейству хоботных не обнаружены. Комиссия подтверждает: вы — человек. Возможно. Уточняйте в понедельник.`;
+      return {
+        html: certWrap('Справка', `<p>Настоящим подтверждается, что гражданин(ка) <b>${esc(d.name)}</b> <b class="text-brand">НЕ ЯВЛЯЕТСЯ МАМОНТОМ</b> (Mammuthus primigenius) по состоянию на ${fmtDate(new Date())}, ${new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}.</p><p class="mt-2">${verdict}</p><p class="mt-2 text-[12px] text-muted">Справка действительна на территории всей Эпохи Голоцена.</p>`, 'НЕ МАМОНТ', 'ПОДТВЕРЖДАЮ')
+      };
+    }
+  },
+  {
+    id: 'flat', icon: '🏠', title: 'Переписать квартиру на директора ООО Наёбка',
+    desc: 'Быстро, безболезненно и необратимо. Нотариус — наш двоюродный брат.',
+    fee: 4900, time: '5 мин', keywords: 'квартира недвижимость директор переписать',
+    fields: [
+      { name: 'name', label: 'Ваше ФИО (пока ещё собственник)', type: 'text', placeholder: 'Иванов Иван Иванович' },
+      { name: 'addr', label: 'Адрес квартиры', type: 'text', placeholder: 'г. Москва, ул. Пушкина, д. 1, кв. 1' },
+      { name: 'area', label: 'Площадь', type: 'range', min: 10, max: 200, step: 1, def: 54, unit: ' м²' },
+      { name: 'trust', label: 'Уровень доверия к директору', type: 'range', min: 0, max: 100, step: 1, def: 100, unit: ' %' },
+      { name: 'agree', label: 'Я не читал договор, но полностью с ним согласен', type: 'checkbox' }
+    ],
+    result(d) {
+      const t = +d.trust;
+      const note = t > 80 ? 'Благодарим за столь высокое доверие. Это было опрометчиво.' : t > 40 ? 'Доверие умеренное, но подпись вы всё равно поставили.' : 'Доверие низкое, однако вас никто и не спрашивал.';
+      return {
+        html: certWrap('Свидетельство о переходе права', `<p>Заявление гражданина(ки) <b>${esc(d.name)}</b> удовлетворено в полном объёме.</p><p class="mt-2">Объект: <b>${esc(d.addr)}</b>, ${d.area} м². Новый собственник: <b class="text-brand">Генеральный директор ООО «Наёбка»</b>.</p><p class="mt-2">Прежнему владельцу предоставлено право: <b>смотреть на окна квартиры с улицы</b>, а также пользоваться ковриком у двери (при наличии коврика).</p><p class="mt-2 text-[13px]"><i>${note}</i></p>`, 'ПЕРЕПИСАНО', 'НАВСЕГДА'),
+        extra: 'Ключи сдайте консьержу. Консьерж — тоже мы.'
+      };
+    }
+  },
+  {
+    id: 'defer', icon: '📚', title: 'Оформить отсрочку от шараги/работы',
+    desc: 'Не пойти туда, куда не хочется, — легально (почти). Уважительная причина прилагается.',
+    fee: 790, time: '2 мин', keywords: 'отсрочка шарага работа учёба прогул',
+    fields: [
+      { name: 'name', label: 'ФИО', type: 'text', placeholder: 'Иванов Иван Иванович' },
+      { name: 'where', label: 'От чего оформляем отсрочку', type: 'select', options: ['От шараги', 'От работы', 'От всего сразу'] },
+      { name: 'reason', label: 'Уважительная причина', type: 'select', options: ['Бабушка снова заболела', 'Маркетплейс не довёз судьбу', 'Ретроградный Меркурий', 'Кот сидит на документах', 'Не хочу, но официально'] },
+      { name: 'days', label: 'Срок отсрочки', type: 'range', min: 1, max: 365, step: 1, def: 30, unit: ' дн.' }
+    ],
+    result(d) {
+      const end = new Date(); end.setDate(end.getDate() + (+d.days));
+      return {
+        html: certWrap('Решение об отсрочке', `<p>Гражданину(ке) <b>${esc(d.name)}</b> предоставляется отсрочка <b class="text-brand">${esc(d.where.toLowerCase())}</b> сроком на <b>${d.days} дн.</b> — до <b>${fmtDate(end)}</b>.</p><p class="mt-2">Основание: «<i>${esc(d.reason)}</i>». Причина признана комиссией уважительной, потому что комиссия тоже не хочет.</p><p class="mt-2 text-[12px] text-muted">По истечении срока отсрочка автоматически продлевается на такой же срок, если вы вовремя о ней забудете.</p>`, 'ОТДЫХАЙ', 'ЗАСЛУЖЕННО')
+      };
+    }
+  },
+  {
+    id: 'debts', icon: '🤝', title: 'Проверить долги перед кентами',
+    desc: 'Единый реестр «одолжи до пятницы». Узнайте, кому и сколько вы на самом деле должны.',
+    fee: 149, time: '4 мин', keywords: 'долги кенты друзья деньги проверить',
+    fields: [
+      { name: 'name', label: 'Ваше имя или погоняло', type: 'text', placeholder: 'Например, Вован' },
+      { name: 'circle', label: 'Размер круга общения', type: 'select', options: ['Пара человек', 'Нормальная компания', 'Весь двор', 'Вся шарага'] },
+      { name: 'honest', label: 'Будете ли вы честны перед системой?', type: 'radio', options: ['Да', 'Нет', 'Не помню'] }
+    ],
+    result(d) {
+      const r = rng(hash(d.name.toLowerCase())), n = { 'Пара человек': 2, 'Нормальная компания': 4, 'Весь двор': 6, 'Вся шарага': 8 }[d.circle];
+      const who = ['Серёга', 'Дэн', 'Витёк', 'Колян', 'Макс (тот самый)', 'Тёма из соседнего подъезда', 'Тётя Люда из столовой', 'Старый друг Пашка', 'Дядя Миша из гаража'];
+      const what = ['«на пиво, отдам в пятницу»', 'за шаурму (с двойным сыром)', 'на такси «до дома»', 'на билеты, которые так и не пригодились', 'за долю в стартапе «Шаурма 2.0»', 'на зарядку, но не на ту', 'за ту самую поездку'];
+      const pool = [...who].sort(() => r() - .5).slice(0, n);
+      let total = 0;
+      const rows = pool.map(w => { const sum = Math.round((r() * 49 + 1) * 100 / 50) * 50 + 100, y = 2018 + Math.floor(r() * 7); total += sum; return `<tr class="border-t border-line"><td class="py-1.5 pr-2 font-semibold">${w}</td><td class="py-1.5 pr-2 text-[12px] text-muted">${pick(what)}, ${y}</td><td class="py-1.5 text-right font-bold text-accent whitespace-nowrap">${rub(sum)}</td></tr>`; }).join('');
+      const jab = d.honest === 'Нет' ? 'Вы заявили, что будете нечестны. Система это учла и добавила 10%.' : d.honest === 'Не помню' ? 'Система помнит всё. Система напомнит.' : 'Спасибо за честность. Это ничего не меняет.';
+      return {
+        html: certWrap('Выписка из реестра долгов', `<p>Гражданин(ка) <b>${esc(d.name)}</b>. Найдено кредиторов: <b>${n}</b>.</p><table class="w-full mt-2 text-[13px]"><tbody>${rows}</tbody><tfoot><tr class="border-t-2 border-brand"><td colspan="2" class="pt-2 font-extrabold">ИТОГО к возврату</td><td class="pt-2 text-right font-extrabold text-accent whitespace-nowrap">${rub(total)}</td></tr></tfoot></table><p class="mt-2 text-[12px] text-muted">${jab}</p>`, 'ДОЛЖЕН', 'ПРОВЕРЕНО')
+      };
+    }
+  }
+];
+
+const LOADING_STEPS = [
+  'Соединяемся с межведомственной базой…', 'Опрашиваем бабушек на лавочке…', 'Сверяем данные с гороскопом…',
+  'Ищем директора для подписи…', 'Согласуем с главным бухгалтером (он на обеде)…', 'Печатаем печать…',
+  'Подкупаем сервер (шутка)…', 'Подкупаем сервер (не шутка)…', 'Заливаем синюю краску в печать…'
+];
+
+function renderServices() {
+  const html = SERVICES.map(s => `
+    <article class="svc-card card p-5 flex flex-col h-full" data-id="${s.id}" data-search="${esc((s.title + ' ' + s.desc + ' ' + s.keywords).toLowerCase())}" tabindex="0" role="button" onclick="openService('${s.id}')" onkeydown="if(event.key==='Enter')openService('${s.id}')">
+      <div class="w-14 h-14 rounded-2xl bg-brand-soft grid place-items-center text-3xl">${s.icon}</div>
+      <h3 class="mt-4 font-extrabold text-[17px] leading-snug">${s.title}</h3>
+      <p class="mt-2 text-[14px] text-muted flex-1">${s.desc}</p>
+      <div class="mt-4 flex items-center justify-between">
+        <div class="text-xs"><span class="font-bold text-ink">${rub(s.fee)}</span><span class="text-muted"> · ${s.time}</span></div>
+        <span class="svc-arrow w-9 h-9 rounded-full bg-brand-soft text-brand grid place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>`).join('');
+  $('#servicesGrid').innerHTML = html;
+  $('#cabServices').innerHTML = SERVICES.map(s => `<button onclick="openService('${s.id}')" class="card p-4 text-left hover:border-brand hover:shadow-lg transition"><div class="text-3xl">${s.icon}</div><div class="mt-2 font-bold text-[14px] leading-snug">${s.title}</div><div class="text-xs text-muted mt-1">${rub(s.fee)}</div></button>`).join('');
+}
+function filterServices(q) {
+  q = q.trim().toLowerCase(); let shown = 0;
+  $$('#servicesGrid .svc-card').forEach(c => { const ok = !q || c.dataset.search.includes(q); c.classList.toggle('hidden', !ok); if (ok) shown++; });
+  $('#noResults').classList.toggle('hidden', shown > 0);
+}
+function setSearch(v) { $('#searchInput').value = v; filterServices(v); $('#services').scrollIntoView(); }
+
+/* ---------- Модальное окно ---------- */
+let runToken = 0;
+function openModal(html) {
+  $('#modalContent').innerHTML = html;
+  $('#modal').classList.remove('hidden'); document.body.classList.add('lock');
+  $('#modalBox').classList.remove('pop'); void $('#modalBox').offsetWidth; $('#modalBox').classList.add('pop');
+  $('#modalBox').scrollTop = 0;
+}
+function closeModal() { runToken++; $('#modal').classList.add('hidden'); document.body.classList.remove('lock'); }
+
+function fieldHTML(f) {
+  const label = `<label class="block text-[13px] font-semibold text-ink mb-1.5">${f.label}</label>`;
+  let inner = '';
+  if (f.type === 'text') inner = `<input class="inp" name="${f.name}" type="text" required maxlength="60" placeholder="${esc(f.placeholder || '')}" autocomplete="off">`;
+  else if (f.type === 'select') inner = `<select class="inp" name="${f.name}">${f.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+  else if (f.type === 'range') inner = `<div class="flex items-center gap-3"><input type="range" name="${f.name}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.def}" oninput="this.nextElementSibling.textContent=this.value+'${f.unit || ''}'"><output class="font-bold text-brand min-w-[70px] text-right">${f.def}${f.unit || ''}</output></div>`;
+  else if (f.type === 'radio') return `<fieldset>${label}<div class="grid gap-2">${f.options.map((o, i) => `<label class="flex items-center gap-3 border-[1.5px] border-line rounded-xl px-3.5 py-2.5 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-soft"><input type="radio" name="${f.name}" value="${esc(o)}" ${i === 0 ? 'checked' : ''}><span class="text-[15px]">${esc(o)}</span></label>`).join('')}</div></fieldset>`;
+  else if (f.type === 'checkbox') return `<label class="flex items-start gap-3 bg-bg rounded-xl p-3.5 cursor-pointer"><input type="checkbox" name="${f.name}" required class="mt-0.5"><span class="text-[14px]">${f.label}</span></label>`;
+  return `<div>${label}${inner}</div>`;
+}
+
+function openService(id) {
+  const s = SERVICES.find(x => x.id === id); if (!s) return;
+  openModal(`
+    <div class="pr-8">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-brand-soft grid place-items-center text-2xl shrink-0">${s.icon}</div>
+        <div><span class="text-xs font-bold text-accent uppercase tracking-wide">Заявление</span><h3 class="text-lg sm:text-xl font-extrabold leading-tight">${s.title}</h3></div>
+      </div>
+      <p class="text-sm text-muted mt-3">${s.desc}</p>
+    </div>
+    <form id="svcForm" class="mt-5 space-y-4">
+      ${s.fields.map(fieldHTML).join('')}
+      <div class="flex items-center justify-between bg-brand-soft rounded-xl px-4 py-3 text-sm"><span>Госпошлина</span><b class="text-brand">${rub(s.fee)}</b></div>
+      <button type="submit" class="btn btn-primary w-full !py-3.5 text-[16px]">Отправить запрос</button>
+      <p class="text-[11px] text-muted text-center">Нажимая кнопку, вы соглашаетесь на всё. Вообще на всё.</p>
+    </form>`);
+  $('#svcForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target).entries());
+    runService(s, fd);
+  });
+}
+
+function runService(s, data) {
+  const token = ++runToken;
+  const steps = [...LOADING_STEPS].sort(() => Math.random() - .5).slice(0, 5);
+  $('#modalContent').innerHTML = `
+    <div class="py-8 text-center">
+      <div class="spinner mx-auto"></div>
+      <h3 class="mt-6 text-lg sm:text-xl font-extrabold">Идёт запрос в межведомственную базу…</h3>
+      <p id="loadStep" class="text-sm text-muted mt-2 min-h-[20px]">${steps[0]}</p>
+      <div class="mt-6 h-3 rounded-full bg-brand-soft overflow-hidden"><div id="loadBar" class="progress h-full bg-brand rounded-full transition-all duration-700" style="width:3%"></div></div>
+      <p id="loadPct" class="text-xs text-muted mt-2">3%</p>
+    </div>`;
+  let i = 0; const total = steps.length;
+  const tick = () => {
+    if (token !== runToken) return;
+    i++;
+    if (i >= total) { finish(); return; }
+    const pct = Math.min(96, Math.round(i / total * 100) - (i === total - 1 ? 7 : 0));
+    $('#loadStep').textContent = steps[i]; $('#loadBar').style.width = pct + '%'; $('#loadPct').textContent = pct + '%';
+    setTimeout(tick, 800 + Math.random() * 500);
+  };
+  setTimeout(() => { if (token === runToken) { $('#loadBar').style.width = '20%'; $('#loadPct').textContent = '20%'; } }, 60);
+  setTimeout(tick, 900);
+  function finish() {
+    $('#loadBar').style.width = '100%'; $('#loadPct').textContent = '100%';
+    setTimeout(() => {
+      if (token !== runToken) return;
+      const res = s.result(data);
+      let chargeHtml;
+      if (state.auth) {
+        state.balance -= s.fee; state.history.unshift({ title: s.title, fee: s.fee, date: 'сегодня' });
+        updateAuthUI();
+        chargeHtml = `<div class="mt-4 rounded-xl bg-accent-soft text-accent px-4 py-3 text-sm flex justify-between gap-3"><span>Списана госпошлина: <b>${rub(s.fee)}</b></span><span>Баланс: <b>${rub(state.balance)}</b></span></div>`;
+      } else {
+        chargeHtml = `<div class="mt-4 rounded-xl bg-brand-soft text-brand px-4 py-3 text-sm">Вы не авторизованы, поэтому пошлину ${rub(s.fee)} мы выставили вашему соседу. <button class="underline font-semibold" onclick="closeModal();openLogin()">Войти</button>, чтобы всё было честно.</div>`;
+      }
+      $('#modalContent').innerHTML = `
+        <div class="fade-up">
+          <div class="flex items-center gap-2 mb-3 pr-8"><span class="w-7 h-7 rounded-full bg-green-100 text-green-600 grid place-items-center font-bold">✓</span><b class="text-lg">Услуга оказана!</b></div>
+          ${res.html}
+          ${res.extra ? `<p class="text-xs text-muted mt-2 text-center">${res.extra}</p>` : ''}
+          ${chargeHtml}
+          <div class="mt-4 grid grid-cols-2 gap-2">
+            <button class="btn btn-light" onclick="toast('Справка сохранена в папку «Никогда не найдёте»')">Скачать PDF</button>
+            <button class="btn btn-primary" onclick="openService('${s.id}')">Новый запрос</button>
+          </div>
+          <button class="btn w-full mt-2 text-muted hover:text-ink" onclick="closeModal()">Закрыть</button>
+        </div>`;
+      $('#modalBox').scrollTop = 0;
+    }, 500);
+  }
+}
+
+/* ---------- Вход ---------- */
+function openLogin() {
+  if (state.auth) { showCabinet(); return; }
+  openModal(`
+    <div class="text-center pr-0">
+      <div class="mx-auto w-16 h-16 rounded-2xl grid place-items-center text-white text-2xl font-extrabold shadow-lg" style="background:linear-gradient(135deg,#21A038,#0E7A28)">С</div>
+      <h3 class="text-2xl font-extrabold mt-4">СберНаёб <span style="color:#21A038">ID</span></h3>
+      <p class="text-sm text-muted mt-1">Единая учётная запись для входа в ГосНаёб и в вашу душу</p>
+    </div>
+    <form id="loginForm" class="mt-6 space-y-3">
+      <input class="inp" type="text" placeholder="Телефон, почта или СНИЛС (любой)" autocomplete="off">
+      <input class="inp" type="password" placeholder="Пароль (можно не вводить)">
+      <button type="submit" class="btn w-full !py-3.5 text-white text-[16px]" style="background:#21A038">Войти</button>
+      <div class="flex items-center gap-3 text-xs text-muted"><span class="flex-1 h-px bg-line"></span>или<span class="flex-1 h-px bg-line"></span></div>
+      <button type="button" class="btn btn-light w-full" data-login>📷 Войти по лицу (лицо не требуется)</button>
+      <button type="button" class="btn btn-light w-full" data-login>🔳 Войти по QR-коду</button>
+      <div class="flex flex-wrap justify-between gap-2 text-sm pt-1">
+        <button type="button" class="text-brand font-semibold" data-login>Забыли пароль? Не страшно</button>
+        <button type="button" class="text-brand font-semibold" data-login>Создать СберНаёб ID</button>
+      </div>
+    </form>
+    <p class="text-[11px] text-muted text-center mt-4">Нажимая любую кнопку, вы передаёте нам права на ваше будущее.</p>`);
+  const go = e => { e.preventDefault(); doLogin(); };
+  $('#loginForm').addEventListener('submit', go);
+  $$('#loginForm [data-login]').forEach(b => b.addEventListener('click', go));
+}
+function doLogin() {
+  const token = ++runToken;
+  $('#modalContent').innerHTML = `<div class="py-10 text-center"><div class="spinner mx-auto" style="border-top-color:#21A038"></div><h3 class="mt-6 text-lg font-extrabold">Проверяем данные…</h3><p class="text-sm text-muted mt-1">Подтверждаем, что вы нам должны</p></div>`;
+  setTimeout(() => {
+    if (token !== runToken) return;
+    state.auth = true; closeModal(); updateAuthUI(); showCabinet();
+    toast('Добро пожаловать! Ваш долг вас ждал.');
+  }, 1300);
+}
+function logout() { state.auth = false; state.balance = -67000; state.history = state.history.filter(h => h.date !== 'сегодня'); updateAuthUI(); showLanding(); toast('Вы вышли. Долг остался.'); }
+
+function updateAuthUI() {
+  const hb = $('#headBalance'), lb = $('#loginBtn');
+  if (state.auth) {
+    hb.classList.remove('hidden'); hb.classList.add('flex'); hb.innerHTML = `<span class="hidden sm:inline">Баланс:</span> ${rub(state.balance)}`;
+    lb.textContent = 'Кабинет'; lb.onclick = showCabinet;
+  } else { hb.classList.add('hidden'); hb.classList.remove('flex'); lb.textContent = 'Войти'; lb.onclick = openLogin; }
+  $('#cabBalance').textContent = rub(state.balance);
+  $('#historyList').innerHTML = state.history.map(h => `<div class="flex items-center justify-between gap-3 px-4 py-3.5"><div class="flex items-center gap-3 min-w-0"><span class="w-9 h-9 rounded-full bg-accent-soft grid place-items-center shrink-0">🧾</span><div class="min-w-0"><div class="font-semibold text-[14px] leading-snug">${esc(h.title)}</div><div class="text-xs text-muted">${esc(h.date)}</div></div></div><b class="text-accent whitespace-nowrap">-${rub(h.fee).replace('-', '')}</b></div>`).join('');
+}
+
+/* ---------- Навигация ---------- */
+function showCabinet() { if (!state.auth) { openLogin(); return; } $('#landing').classList.add('hidden'); $('#cabinet').classList.remove('hidden'); updateAuthUI(); window.scrollTo({ top: 0 }); }
+function showLanding() { $('#cabinet').classList.add('hidden'); $('#landing').classList.remove('hidden'); window.scrollTo({ top: 0 }); }
+function goHome(e, id) {
+  if (e) e.preventDefault();
+  if (!$('#landing').classList.contains('hidden') === false) showLanding();
+  requestAnimationFrame(() => { const el = id === 'top' ? document.body : document.getElementById(id); if (id === 'top') window.scrollTo({ top: 0, behavior: 'smooth' }); else el && el.scrollIntoView({ behavior: 'smooth' }); });
+}
+function toggleMenu() { $('#mobileMenu').classList.toggle('hidden'); }
+
+/* ---------- Чат-бот ---------- */
+const BOT_RANDOM = [
+  'Ваше обращение зарегистрировано под номером 0. Номер 0 рассматривается в порядке бесконечной очереди.',
+  'Для решения вашего вопроса необходимо получить справку о том, что вам нужна справка.',
+  'Уважаемый гражданин, ваш запрос передан в отдел, которого не существует. Ожидайте.',
+  'Согласно статье 404 несуществующего кодекса, ваш вопрос не найден.',
+  'Мы вас услышали. Мы вас поняли. Мы ничего не сделаем. Спасибо за обращение!',
+  'Пожалуйста, заполните заявление в трёх экземплярах на папирусе и принесите его в окно №7.',
+  'Окно №7 находится внутри окна №6, которое закрыто на обеденный перерыв до 2031 года.',
+  'Ваш звонок очень важен для нас. Он будет проигнорирован в порядке живой очереди.',
+  'Вопрос принят в работу. Работа принята в вопрос. Вопрос и работа взаимно аннулированы.',
+  'Для продолжения диалога подтвердите, что вы не робот. Я — робот, но мне можно.',
+  'В соответствии с приказом №б/н от «какого-то числа», ваш вопрос признан риторическим.',
+  'Рекомендуем перезагрузить государство и повторить попытку.',
+  'Ваш запрос будет рассмотрен в течение 30 рабочих лет. Рабочие дни — по четвергам, если они високосные.',
+  'Скам временно не скамит, а только консультирует. Консультация — платная.',
+  'Для получения ответа на данный вопрос требуется ответ на предыдущий вопрос, которого вы не задавали.'
+];
+const BOT_RULES = [
+  [/привет|здравств|добр(ый|ое)|хай|ку\b/i, ['Здравствуйте, гражданин! Ваш визит зафиксирован и приобщён к делу. К какому — узнаете позже.', 'Приветствую вас от лица ООО «Наёбка». Чем можем вам не помочь?']],
+  [/долг|минус|баланс|67|деньг|плат|оплат|списа/i, ['Ваш баланс -67 000 ₽ — это не ошибка, а стабильность. Рекомендуем не паниковать, а переводить.', 'Списание произведено на основании того, что оно произведено. Возврат не предусмотрен, но предусмотрена надежда.', 'Деньги — это бумага. Бумага — это справка. Справка — это деньги. Круг замкнулся, платите.']],
+  [/справк|мамонт/i, ['Справка находится в статусе «выдана, но не вам». Ожидайте возврата справки справке.', 'Справка о том, что вы не мамонт, действительна, пока вы не наступите на динозавра.']],
+  [/квартир|дом|жиль|недвиж/i, ['По вашей квартире уже ведётся работа. Квартира об этом пока не знает.', 'Директор ценит ваш вклад в его жилплощадь.']],
+  [/спасиб|благодар/i, ['Не стоит благодарности. Она не облагается налогом, но мы что-нибудь придумаем.', 'Ваша благодарность принята и немедленно проигнорирована.']],
+  [/пока|до свидан|удач/i, ['До свидания. Ваш выход из чата будет рассмотрен как отказ от услуг. Услуги платные.']],
+  [/кто ты|ты кто|как тебя|бот|робот/i, ['Я — Помощник Скам, сертифицированный специалист по нерешению вопросов. Стаж: бесконечный.']],
+  [/помо(щь|ги|гите)|help|не работает|ошибк/i, ['Ваша проблема очень серьёзная. Мы её очень серьёзно проигнорируем.', 'Попробуйте выключить и включить государство.']],
+  [/директор|руковод|начальник|жалоб/i, ['Директор сейчас на совещании. Совещание проходит в отпуске. Ожидайте.', 'Жалоба принята и передана в отдел жалоб на жалобы.']]
+];
+let chatOpen = false, chatStarted = false;
+function addMsg(text, me) {
+  const d = document.createElement('div');
+  d.className = 'flex ' + (me ? 'justify-end' : 'justify-start') + ' fade-up';
+  d.innerHTML = `<div class="${me ? 'bubble-me' : 'bubble-bot'} px-3.5 py-2.5 text-[14px] max-w-[85%] leading-snug break-words">${esc(text)}</div>`;
+  $('#chatLog').appendChild(d); $('#chatLog').scrollTop = 1e6;
+}
+function botReply(text) {
+  const log = $('#chatLog'), t = document.createElement('div');
+  t.className = 'flex justify-start'; t.innerHTML = '<div class="bubble-bot px-4 py-3"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  log.appendChild(t); log.scrollTop = 1e6;
+  setTimeout(() => {
+    t.remove();
+    const rule = BOT_RULES.find(r => r[0].test(text));
+    let ans = rule && Math.random() < .8 ? pick(rule[1]) : pick(BOT_RANDOM);
+    if (/\?/.test(text) && Math.random() < .3) ans = 'Отличный вопрос! К сожалению, ответ на него утверждён, но засекречен. ' + ans;
+    addMsg(ans, false);
+  }, 700 + Math.random() * 900);
+}
+function sendChat(text) { text = text.trim(); if (!text) return; addMsg(text, true); botReply(text); }
+function openChat() {
+  chatOpen = true; $('#chatPanel').classList.remove('hidden'); $('#chatBadge').classList.add('hidden');
+  if (window.innerWidth < 640) $('#chatFab').classList.add('hidden');
+  if (!chatStarted) { chatStarted = true; addMsg('Здравствуйте! Я — Помощник Скам. Задайте любой вопрос, и я отвечу на него максимально официально и максимально не по делу.', false); }
+  setTimeout(() => $('#chatInput').focus({ preventScroll: true }), 80);
+}
+function closeChat() { chatOpen = false; $('#chatPanel').classList.add('hidden'); $('#chatFab').classList.remove('hidden'); }
+function toggleChat() { chatOpen ? closeChat() : openChat(); }
+$('#chatForm').addEventListener('submit', e => { e.preventDefault(); const i = $('#chatInput'); sendChat(i.value); i.value = ''; });
+$$('.chip').forEach(c => c.addEventListener('click', () => sendChat(c.textContent)));
+
+/* ---------- Прочее ---------- */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').classList.contains('hidden')) closeModal(); else if (chatOpen) closeChat(); } });
+setTimeout(() => { if (!chatOpen) toast('Помощник Скам: «Нужна помощь? Нет? Всё равно поможем».'); }, 6000);
+
+renderServices(); applyPhotos(); updateAuthUI();
+</script>
+</body>
+</html>
