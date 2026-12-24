@@ -178,7 +178,7 @@
            ФИО и регалии можно править прямо здесь в HTML. -->
       <article class="card overflow-hidden flex flex-col sm:flex-row">
         <div class="sm:w-2/5 shrink-0 relative bg-brand-soft min-h-[260px] sm:min-h-0">
-          <img data-photo="ceo" src="" alt="Генеральный директор" class="absolute inset-0 w-full h-full object-cover hidden">
+          <img data-photo="ceo" src="" alt="Генеральный директор" class="absolute inset-0 w-full h-full object-cover object-top hidden">
           <div data-placeholder="ceo" class="absolute inset-0 grid place-items-center text-center p-4">
             <div>
               <svg class="mx-auto text-brand/40" width="96" height="96" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>
@@ -206,7 +206,7 @@
            ФОТО: вставьте ссылку в скрипте внизу файла, в объекте PHOTO_URLS → deputy -->
       <article class="card overflow-hidden flex flex-col sm:flex-row">
         <div class="sm:w-2/5 shrink-0 relative bg-accent-soft min-h-[260px] sm:min-h-0">
-          <img data-photo="deputy" src="" alt="Заместитель по мутным схемам" class="absolute inset-0 w-full h-full object-cover hidden">
+          <img data-photo="deputy" src="" alt="Заместитель по мутным схемам" class="absolute inset-0 w-full h-full object-cover object-top hidden">
           <div data-placeholder="deputy" class="absolute inset-0 grid place-items-center text-center p-4">
             <div>
               <svg class="mx-auto text-accent/40" width="96" height="96" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>
@@ -395,8 +395,8 @@
    Пока строка пустая — показывается заглушка.
    ========================================================================== */
 const PHOTO_URLS = {
-  ceo:    "",   // ← фото Генерального директора
-  deputy: ""    // ← фото Заместителя по мутным схемам
+  ceo:    "ceo.jpg",     // ← фото Генерального директора (файл рядом с index.html или ссылка https://...)
+  deputy: "deputy.jpg"   // ← фото Заместителя по мутным схемам
 };
 /* ▲▲▲  КОНЕЦ НАСТРОЕК ФОТО  ▲▲▲ */
 
